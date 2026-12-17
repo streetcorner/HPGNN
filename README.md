@@ -20,7 +20,7 @@ python -m pip check
 python -c "import torch, torch_geometric, torch_scatter, torch_sparse; print(torch.cuda.get_device_name(0))"
 ```
 
-Keep the directory name `HPGNN` and run commands from its root. The [data loader](utils/dataset_utils.py) uses that name to locate raw data. The [requirements](requirements.txt) pin PyG 2.5.2 and the [matching CUDA extensions](https://data.pyg.org/whl/torch-2.1.0+cu121.html). Keep NumPy at 1.23.2 because preprocessing uses `np.int`.
+Keep the directory name `HPGNN` and run commands from its root. The [data loader](utils/dataset_utils.py) uses that name to locate raw data. The [requirements](requirements.txt) pin PyG 2.5.2 and the [matching CUDA extensions](https://data.pyg.org/whl/torch-2.1.0+cu121.html). Keep NumPy at 1.23.2.
 
 ## Quick start
 
@@ -46,7 +46,7 @@ Choose one command below. Each runs second-order HPGNN 100 times. The table show
 | Texas | `python run_preset.py texas` | 0.077 | 0.60 | 1.5e-4 | 0.47 |
 | Wisconsin | `python run_preset.py wisconsin` | 0.15 | 0.40 | 4.8e-4 | 0.24 |
 
-These presets come from historical runs on the seven benchmarks. The original cache and parameter combination for each published score is unconfirmed. Results may differ from [Table 2](https://www.ijcai.org/proceedings/2025/0724.pdf#page=6).
+These presets come from our experiment records for the seven benchmarks in the paper. Following the paper, the default configuration uses second-order propagation, `--K 10`, a restart probability of 0.15 and 100 runs across ten splits.
 
 ### Custom runs
 
@@ -56,11 +56,11 @@ Append options to override a preset, or call [main.py](main.py) directly to use 
 # Use the Cora preset on GPU 1 for one pass through the ten splits.
 python run_preset.py cora --cuda 1 --RPMAX 10
 
-# Original Texas example with manually specified hyperparameters.
+# Set the Texas hyperparameters by hand instead of using the preset.
 python main.py --dataset texas --RPMAX 100 --lr 0.1 --alpha 0.6 --weight_decay 1e-4 --dprate 0.5
 ```
 
-The loader also supports `pubmed`, `computers`, `chameleon` and `squirrel`. Use `main.py` for these datasets. Run `python main.py --help` to list all options.
+The loader also supports `pubmed`, `computers`, `chameleon` and `squirrel`. Use `main.py` for these datasets. The `--net` option switches to a baseline model such as `GCN`, `GAT` or `GPRGNN`. Run `python main.py --help` to list all options.
 
 ## Configuration
 
@@ -79,18 +79,20 @@ The presets override four defaults below — `--lr`, `--alpha`, `--weight_decay`
 | `--lr` | 0.1 | Adam learning rate |
 | `--weight_decay` | 0.001 | Adam weight decay |
 
+The teleportation parameter α in Section 5.4 of the paper is `--alphappr`. The separate `--alpha` parameter initializes the learnable filter weights.
+
 ### Data and caching
 
-On first use, the loader downloads missing datasets and computes the PageRank matrices for each order. Subsequent runs reuse `data/<dataset>/PPM_<dataset>.pt`.
+On first use, the loader downloads missing datasets. If `data/<dataset>/PPM_<dataset>.pt` does not exist, it also computes the PageRank matrices for each order before training, which takes longer on graphs with many nodes or triangles. Later runs reuse this file.
 
-**When changing `--alphappr` or `--eps`, move the existing cache aside before running again.** The filename omits both settings. The loader rebuilds the matrices automatically if the cache contains too few orders. Changing `--alpha` only affects the [model](models/HPGNN_model.py) and leaves the cache valid.
+**When changing `--alphappr` or `--eps`, move the existing cache aside before running again.** The loader rebuilds the matrices automatically if the cache contains too few orders. Changing `--alpha` only affects the [model](models/HPGNN_model.py) and leaves the cache valid.
 
 ### Evaluation
 
 - **Splits.** The default training target (`--train_rate`) is 60% with an equal quota per class, capped by class size. Validation (`--val_rate`) uses 20% of all nodes, sampled from the remainder. All other nodes form the test set.
-- **Repetitions.** `--RPMAX 100` cycles through ten fixed split seeds ten times. Model initialization and dropout remain stochastic.
-- **Epoch selection.** Each run lasts up to 1,000 epochs (`--epochs`). Early stopping (`--early_stopping`) compares the current validation loss with the mean of the previous 200 epochs. The reported test accuracy comes from the epoch with the lowest validation loss.
-- **Reporting.** The script prints the population standard deviation across runs. It does not save model checkpoints.
+- **Repetitions.** `--RPMAX 100` cycles through ten fixed split seeds ten times.
+- **Epoch selection.** Each run lasts up to 1,000 epochs (`--epochs`). Early stopping (`--early_stopping`) compares the current validation loss with the mean of the previous 200 epochs. The reported test accuracy and `best_val_acc` both come from the epoch with the lowest validation loss.
+- **Reporting.** The script prints the population standard deviation across runs.
 
 ## Citation
 
