@@ -1,14 +1,20 @@
-joblib=1.4.2
-matplotlib=3.9.4
-networkx=3.2.1
-numpy=1.23.2
-pandas=2.2.3
-python=3.9.21
-torch=2.1.0
-torch_geometric=2.5.2
-pytorch-scatter=2.1.2
-pytorch-sparse=0.6.18
-scikit-learn=1.6.1
-scipy=1.13.1
-tqdm=4.67.1
+# PyTorch 2.1.0 and matching PyG wheels for CUDA 12.1 on Python 3.9.
+--find-links https://download.pytorch.org/whl/cu121/torch/
+--find-links https://data.pyg.org/whl/torch-2.1.0+cu121.html
+torch==2.1.0+cu121
+torch-geometric==2.5.2
+torch-scatter==2.1.2+pt21cu121
+torch-sparse==0.6.18+pt21cu121
 
+# PPR preprocessing uses np.int, which NumPy removed in 1.24.
+numpy==1.23.2
+scipy==1.13.1
+networkx==3.2.1
+numba==0.60.0
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+matplotlib==3.9.4
+tqdm==4.67.1
+optuna==4.2.1
+PyYAML==6.0.2
