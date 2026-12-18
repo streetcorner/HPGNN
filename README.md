@@ -46,7 +46,7 @@ Choose one command below. Each runs second-order HPGNN 100 times. The learning r
 | Texas | `python run_preset.py texas` | 0.1 | 0.6 | 1e-4 | 0.5 |
 | Wisconsin | `python run_preset.py wisconsin` | 0.2 | 0.4 | 0.001 | 0.2 |
 
-These presets come from our experiment records for the seven benchmarks in the paper. Following the paper, the default configuration uses second-order propagation, `--K 10`, a restart probability of 0.15 and 100 runs across ten splits.
+Following the paper, the default configuration uses second-order propagation, `--K 10`, a restart probability of 0.15 and 100 runs across ten splits.
 
 ### Custom runs
 
