@@ -64,7 +64,7 @@ The loader also supports `pubmed`, `computers`, `chameleon` and `squirrel`. Use 
 
 ## Configuration
 
-The presets override four defaults below — `--lr`, `--alpha`, `--weight_decay` and `--dprate`.
+The presets override four of the defaults below: `--lr`, `--alpha`, `--weight_decay` and `--dprate`.
 
 | Option | Default | Purpose |
 |:--|--:|:--|
