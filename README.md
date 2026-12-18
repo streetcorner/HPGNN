@@ -91,7 +91,7 @@ On first use, the loader downloads missing datasets. If `data/<dataset>/PPM_<dat
 
 - **Splits.** The default training target (`--train_rate`) is 60% with an equal quota per class, capped by class size. Validation (`--val_rate`) uses 20% of all nodes, sampled from the remainder. All other nodes form the test set.
 - **Repetitions.** `--RPMAX 100` cycles through ten fixed split seeds ten times.
-- **Epoch selection.** Each run lasts up to 1,000 epochs (`--epochs`). Early stopping (`--early_stopping`) compares the current validation loss with the mean of the previous 200 epochs. The reported test accuracy and `best_val_acc` both come from the epoch with the lowest validation loss.
+- **Epoch selection.** Each run trains with early stopping on the validation loss (`--epochs`, `--early_stopping`). The reported test accuracy comes from the epoch with the lowest validation loss.
 - **Reporting.** The script prints the population standard deviation across runs.
 
 ## Citation
