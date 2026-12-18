@@ -34,17 +34,17 @@ The terminal shows `test_acc` and `best_val_acc` for each run, followed by mean 
 
 ## Dataset presets
 
-Choose one command below. Each runs second-order HPGNN 100 times. The table shows approximate values rounded to two significant figures. [run_preset.py](run_preset.py) reads the full values from [configs/hpgnn.json](configs/hpgnn.json).
+Choose one command below. Each runs second-order HPGNN 100 times. The learning rate and weight decay come from the search grid in the paper. [run_preset.py](run_preset.py) reads these values from [configs/hpgnn.json](configs/hpgnn.json).
 
 | Dataset | Command | `--lr` | `--alpha` | `--weight_decay` | `--dprate` |
 |:--|:--|--:|--:|--:|--:|
-| Cora | `python run_preset.py cora` | 0.068 | 0.57 | 0.0098 | 0.23 |
-| CiteSeer | `python run_preset.py citeseer` | 0.087 | 0.56 | 0.017 | 0.40 |
-| Amazon Photo | `python run_preset.py photo` | 0.078 | 0.54 | 1.1e-4 | 0.31 |
-| Actor | `python run_preset.py film` | 0.060 | 0.50 | 0.0034 | 0.40 |
-| Cornell | `python run_preset.py cornell` | 0.056 | 0.57 | 0.0025 | 0.46 |
-| Texas | `python run_preset.py texas` | 0.077 | 0.60 | 1.5e-4 | 0.47 |
-| Wisconsin | `python run_preset.py wisconsin` | 0.15 | 0.40 | 4.8e-4 | 0.24 |
+| Cora | `python run_preset.py cora` | 0.05 | 0.6 | 0.005 | 0.2 |
+| CiteSeer | `python run_preset.py citeseer` | 0.1 | 0.6 | 0.005 | 0.4 |
+| Amazon Photo | `python run_preset.py photo` | 0.1 | 0.5 | 1e-4 | 0.3 |
+| Actor | `python run_preset.py film` | 0.05 | 0.5 | 0.005 | 0.4 |
+| Cornell | `python run_preset.py cornell` | 0.05 | 0.6 | 0.005 | 0.5 |
+| Texas | `python run_preset.py texas` | 0.1 | 0.6 | 1e-4 | 0.5 |
+| Wisconsin | `python run_preset.py wisconsin` | 0.2 | 0.4 | 0.001 | 0.2 |
 
 These presets come from our experiment records for the seven benchmarks in the paper. Following the paper, the default configuration uses second-order propagation, `--K 10`, a restart probability of 0.15 and 100 runs across ten splits.
 
