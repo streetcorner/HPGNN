@@ -15,7 +15,7 @@ def _power_push_sor(adj_matrix,indptr,indices,degree,clique,cliqueNum,s,eps,alph
     m = cliqueNum[1] 
     gpr_vec ={}
     for i in range(1, maxCliqueSize + 1): 
-        if((degree[i][s]==0) or ((degree[i][s]==1) and (indices[i][indptr[i][s]:indptr[i][s + 1]][0] == s))):
+        if((degree[i][s]==0) or ((i == 1) and (degree[i][s]==1) and (indices[i][indptr[i][s]:indptr[i][s + 1]][0] == s))):
             gpr_vec[i] = np.zeros(n)
             break 
         if(i==1):
@@ -74,7 +74,7 @@ def _power_push_sor(adj_matrix,indptr,indices,degree,clique,cliqueNum,s,eps,alph
                     邻居节点
                 '''
                 if((i > 1) & (u >= n)): 
-                    u_real= u % n 
+                    u_real= u - n 
                     for v in clique[i][u_real]:                       
                         res[v] += increment 
                         if not q_mark[v]: 
@@ -127,7 +127,7 @@ def _power_push_sor(adj_matrix,indptr,indices,degree,clique,cliqueNum,s,eps,alph
                             邻居节点
                             '''
                             if((i > 1) & (u >= n)): 
-                                u_real= u % n
+                                u_real= u - n
                                 for v in clique[i][u_real]: 
                                     res[v] += increment 
                             else:
